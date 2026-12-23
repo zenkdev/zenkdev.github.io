@@ -7,8 +7,8 @@ export default async function Footer({ locale }: { locale: string }) {
   const intl = await getIntl(locale, "common");
 
   return (
-    <footer className="bg-background border-t-2 border-text">
-      <div className="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
+    <footer className="border-t border-text/15 bg-background">
+      <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-6 px-5 py-8 sm:flex-row sm:px-8 lg:px-12">
         <div className="flex justify-center space-x-6">
           <Social title="LinkedIn" href={config.socials.linkedin}>
             <svg viewBox="0 0 24 24">
@@ -40,12 +40,10 @@ export default async function Footer({ locale }: { locale: string }) {
             </svg>
           </Social>
         </div>
-        <p className="mt-8 text-center text-base text-text">
-          {intl.formatMessage({ id: "footer_copyright" })}{" "}
-          <span className="text-primary">
-            {intl.formatMessage({ id: "footer_copyright2" })}
-          </span>
-        </p>
+        <div className="flex flex-col items-center gap-1 text-center text-xs text-text/50 sm:items-end sm:text-right sm:text-sm">
+          <p>© {config.copyright.year} {config.copyright.name[locale as "ru" | "en"]}</p>
+          <p>{intl.formatMessage({ id: "footer_copyright2" })}</p>
+        </div>
       </div>
     </footer>
   );

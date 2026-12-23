@@ -48,18 +48,14 @@ export default async function LocaleLayout({
   }
 
   return (
-    <html className="dark" lang={locale}>
+    <html lang={locale}>
       <head>
         <link
-          href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined"
-          rel="stylesheet"
-        />
-        <link
-          href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&amp;display=swap"
+          href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Playfair+Display:wght@500;600;700&amp;display=swap"
           rel="stylesheet"
         />
       </head>
-      <body className="bg-background font-mono text-text min-h-screen flex flex-col antialiased">
+      <body className="bg-background font-sans text-text min-h-screen flex flex-col antialiased">
         {children}
       </body>
     </html>

@@ -39,19 +39,21 @@ export default function Contact() {
   };
 
   return (
-    <section className="py-16 md:py-24 border-t-2 border-text" id="contact">
-      <div className="terminal-block">
-        <h2 className="text-3xl font-bold tracking-tight text-center text-primary">
+    <section className="border-t border-text/15 py-16 sm:py-24 lg:py-28" id="contact">
+      <div className="grid gap-10 md:grid-cols-[.8fr_1.2fr] md:gap-16">
+        <div>
+        <h2 className="font-serif text-4xl font-semibold tracking-tight text-text sm:text-6xl">
           {intl.formatMessage({ id: "contact_title" })}
         </h2>
-        <p className="mt-4 max-w-2xl mx-auto text-center text-lg text-text">
+        <p className="mt-5 max-w-md text-lg leading-relaxed text-text/65">
           {intl.formatMessage({ id: "contact_description" })}
         </p>
-        <form className="mt-10 max-w-xl mx-auto" onSubmit={handleSubmit}>
-          <div className="grid grid-cols-1 gap-y-6 sm:grid-cols-2 sm:gap-x-8">
+        </div>
+        <form className="w-full" onSubmit={handleSubmit}>
+          <div className="grid grid-cols-1 gap-y-5 sm:grid-cols-2 sm:gap-x-5">
             <div>
               <label
-                className="block text-sm font-medium text-primary"
+                className="block text-sm font-medium text-text/70"
                 htmlFor="name"
               >
                 {intl.formatMessage({ id: "contact_name_label" })}
@@ -60,6 +62,7 @@ export default function Contact() {
                 <input
                   autoComplete="name"
                   className="text-input w-full"
+                  required
                   id="name"
                   name="name"
                   type="text"
@@ -70,7 +73,7 @@ export default function Contact() {
             </div>
             <div>
               <label
-                className="block text-sm font-medium text-primary"
+                className="block text-sm font-medium text-text/70"
                 htmlFor="email"
               >
                 {intl.formatMessage({ id: "contact_email_label" })}
@@ -79,6 +82,7 @@ export default function Contact() {
                 <input
                   autoComplete="email"
                   className="text-input w-full"
+                  required
                   id="email"
                   name="email"
                   type="email"
@@ -89,7 +93,7 @@ export default function Contact() {
             </div>
             <div className="sm:col-span-2">
               <label
-                className="block text-sm font-medium text-primary"
+                className="block text-sm font-medium text-text/70"
                 htmlFor="message"
               >
                 {intl.formatMessage({ id: "contact_message_label" })}
@@ -97,6 +101,7 @@ export default function Contact() {
               <div className="mt-1">
                 <textarea
                   className="text-input w-full"
+                  required
                   id="message"
                   name="message"
                   rows={4}
@@ -106,7 +111,7 @@ export default function Contact() {
               </div>
             </div>
           </div>
-          <div className="mt-6 sm:col-span-2 text-center">
+          <div className="mt-6 sm:col-span-2">
             <button className="terminal-button" type="submit">
               {intl.formatMessage({ id: "contact_submit_button" })}
             </button>

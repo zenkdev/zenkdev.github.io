@@ -4,85 +4,46 @@ export default async function Header({ locale }: { locale: string }) {
   const intl = await getIntl(locale, "common");
 
   return (
-    <header className="sticky top-0 z-50 bg-background/90 backdrop-blur-sm border-b-2 border-text">
-      <div className="flex items-center justify-between whitespace-nowrap px-4 sm:px-8 md:px-16 lg:px-24 xl:px-40 py-3">
-        <div className="flex items-center gap-4">
-          <div className="size-6 text-primary">
-            <svg
-              fill="none"
-              viewBox="0 0 24 24"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <path
-                d="M12 2L2 7L12 12L22 7L12 2Z"
-                stroke="currentColor"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth="2"
-              ></path>
-              <path
-                d="M2 17L12 22L22 17"
-                stroke="currentColor"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth="2"
-              ></path>
-              <path
-                d="M2 12L12 17L22 12"
-                stroke="currentColor"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth="2"
-              ></path>
-            </svg>
-          </div>
-          <h2 className="text-lg font-bold tracking-[-0.015em] text-primary">
-            {intl.formatMessage({ id: "header_title" })}{" "}
-            <span className="text-text">
-              :: {intl.formatMessage({ id: "header_title2" })}
-            </span>
-          </h2>
-        </div>
-        <nav className="hidden md:flex items-center gap-6">
+    <header className="sticky top-0 z-50 bg-background/90 backdrop-blur-md border-b border-text/10">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-5 py-4 sm:gap-5 sm:px-8 lg:px-12">
+        <a href="#hero" className="min-w-0 text-sm font-semibold tracking-tight text-text sm:text-base">
+          {intl.formatMessage({ id: "header_title" })}
+          <span className="ml-2 hidden font-normal text-text/50 sm:inline">/ {intl.formatMessage({ id: "header_title2" })}</span>
+        </a>
+        <nav aria-label="Main navigation" className="flex items-center gap-3 overflow-x-auto sm:gap-6">
           <a
-            className="text-sm font-medium text-text hover:text-primary transition-colors"
+            className="whitespace-nowrap text-xs font-medium text-text/65 hover:text-primary transition-colors sm:text-sm"
             href="#about"
           >
             {intl.formatMessage({ id: "header_about" })}
           </a>
           <a
-            className="text-sm font-medium text-text hover:text-primary transition-colors"
-            href="#skills"
-          >
-            {intl.formatMessage({ id: "header_skills" })}
-          </a>
-          <a
-            className="text-sm font-medium text-text hover:text-primary transition-colors"
+            className="whitespace-nowrap text-xs font-medium text-text/65 hover:text-primary transition-colors sm:text-sm"
             href="#projects"
           >
             {intl.formatMessage({ id: "header_projects" })}
           </a>
           <a
-            className="text-sm font-medium text-text hover:text-primary transition-colors"
+            className="whitespace-nowrap text-xs font-medium text-text/65 hover:text-primary transition-colors sm:text-sm"
+            href="#skills"
+          >
+            {intl.formatMessage({ id: "header_skills" })}
+          </a>
+          <a
+            className="whitespace-nowrap text-xs font-medium text-text/65 hover:text-primary transition-colors sm:text-sm"
             href="#contact"
           >
             {intl.formatMessage({ id: "header_contact" })}
           </a>
         </nav>
         <a
-          className="hidden md:flex min-w-[84px] max-w-[480px] terminal-button"
-          href="#contact"
+          href={`/${locale === "ru" ? "en" : "ru"}`}
+          lang={locale === "ru" ? "en" : "ru"}
+          aria-label={locale === "ru" ? "Switch language to English" : "Переключить язык на русский"}
+          className="shrink-0 rounded-full border border-text/15 px-3 py-1.5 text-xs font-semibold uppercase tracking-wide text-text/70 transition-colors hover:border-primary hover:text-primary"
         >
-          <span className="truncate">
-            {intl.formatMessage({ id: "header_connect" })}
-          </span>
+          {locale === "ru" ? "EN" : "RU"}
         </a>
-        <button
-          aria-label="Открыть меню"
-          className="md:hidden p-2 border-2 border-text text-text hover:bg-primary hover:text-background transition-colors"
-        >
-          <span className="material-symbols-outlined">menu</span>
-        </button>
       </div>
     </header>
   );

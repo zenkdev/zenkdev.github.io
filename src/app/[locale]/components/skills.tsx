@@ -8,26 +8,26 @@ export default function Skills() {
   const intl = useIntl();
 
   return (
-    <section className="py-16 md:py-24 border-t-2 border-text" id="skills">
-      <div className="terminal-block">
-        <h2 className="text-3xl font-bold tracking-tight text-center text-primary">
+    <section className="border-t border-text/15 py-16 sm:py-24" id="skills">
+      <div className="grid gap-8 md:grid-cols-[.65fr_1.35fr] md:gap-16">
+        <h2 className="font-serif text-3xl font-semibold tracking-tight text-primary sm:text-4xl">
           {intl.formatMessage({ id: "skills_title" })}
         </h2>
-        <div className="mt-10 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-8 text-center">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
           {config.skills.map((skill) => (
             <div
               key={skill.name}
-              className="flex flex-col items-center gap-3 border border-text p-3 shadow-sharp-light"
+              className="flex items-center gap-3 rounded-sm border border-text/10 bg-white/50 px-3 py-3 sm:px-4"
             >
               <Image
                 alt={skill.name}
-                className="h-16 w-16 filter invert brightness-200 sepia saturate-100 hue-rotate-90"
+                className="h-8 w-8 object-contain"
                 data-alt={skill.name}
                 width={16}
                 height={16}
                 src={skill.image}
               />
-              <span className="font-mono text-primary">{skill.name}</span>
+              <span className="text-xs font-medium text-text sm:text-sm">{skill.name}</span>
             </div>
           ))}
         </div>

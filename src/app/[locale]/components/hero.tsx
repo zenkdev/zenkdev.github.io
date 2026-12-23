@@ -6,35 +6,32 @@ export default function Hero() {
   const intl = useIntl();
 
   return (
-    <section className="py-16 md:py-24" id="hero">
-      <div className="@container">
-        <div className="flex flex-col-reverse gap-10 @[864px]:flex-row items-center">
-          <div className="flex flex-col gap-6 text-center @[864px]:text-left @[864px]:w-1/2 terminal-block">
-            <div className="flex flex-col gap-4">
-              <p className="text-primary">
-                {intl.formatMessage({ id: "hero_title" })}
-              </p>
-              <h1 className="text-4xl font-bold tracking-tighter sm:text-5xl md:text-6xl text-primary">
-                {intl.formatMessage({ id: "hero_h1" })}
-              </h1>
-              <h2 className="text-lg sm:text-xl text-text">
-                {intl.formatMessage({ id: "hero_h2" })}
-              </h2>
-            </div>
-            <a
-              className="self-center @[864px]:self-start terminal-button"
-              href="#projects"
-            >
-              <span className="truncate">::list_projects</span>
-            </a>
-          </div>
-          <div className="w-full max-w-sm @[864px]:w-1/2 flex justify-center">
-            <div
-              className="bg-center bg-no-repeat aspect-3/4 bg-cover w-64 md:w-80 border-2 border-text shadow-sharp"
-              data-alt={intl.formatMessage({ id: "hero_img_alt" })}
-              style={{ backgroundImage: 'url("/me.jpg")' }}
-            ></div>
-          </div>
+    <section className="relative grid gap-10 py-14 sm:py-20 lg:grid-cols-[1.3fr_.7fr] lg:items-center lg:gap-16 lg:py-28" id="hero">
+      <div className="order-2 flex flex-col items-start gap-7 lg:order-1">
+        <div className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[.2em] text-primary sm:text-sm">
+          <span className="h-px w-8 bg-primary" />
+          {intl.formatMessage({ id: "hero_title" })}
+        </div>
+        <h1 className="max-w-3xl font-serif text-5xl font-semibold leading-[.98] tracking-[-.05em] text-text sm:text-7xl lg:text-8xl">
+          {intl.formatMessage({ id: "hero_h1" })}
+        </h1>
+        <h2 className="max-w-xl text-lg leading-relaxed text-text/65 sm:text-xl">
+          {intl.formatMessage({ id: "hero_h2" })}
+        </h2>
+        <a className="terminal-button" href="#projects">
+          <span className="truncate">{intl.formatMessage({ id: "header_projects" })} <span aria-hidden="true">↗</span></span>
+        </a>
+      </div>
+      <div className="relative order-1 mx-auto w-full max-w-sm lg:order-2 lg:max-w-none">
+        <div
+          className="aspect-[4/5] w-full bg-cover bg-center grayscale-[15%]"
+          role="img"
+          aria-label={intl.formatMessage({ id: "hero_img_alt" })}
+          style={{ backgroundImage: 'url("/me.jpg")' }}
+        />
+        <div className="absolute -bottom-5 -left-5 border border-text/15 bg-background px-5 py-4 sm:-left-8">
+          <p className="text-xs uppercase tracking-[.18em] text-text/50">{intl.formatMessage({ id: "hero_role_label" })}</p>
+          <p className="mt-1 font-serif text-xl">{intl.formatMessage({ id: "hero_role" })}</p>
         </div>
       </div>
     </section>

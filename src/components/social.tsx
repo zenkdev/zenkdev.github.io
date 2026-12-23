@@ -9,7 +9,7 @@ interface SocialProps {
 export default function Social({ title, href, children }: SocialProps) {
   return (
     <a
-      className="text-text hover:text-primary transition-colors"
+      className="text-text/60 hover:text-primary transition-colors"
       target="_blank"
       rel="noopener noreferrer"
       href={href}
